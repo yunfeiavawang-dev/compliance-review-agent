@@ -218,7 +218,33 @@ def pii(text: str) -> str:
 if "current_page" not in st.session_state:
     st.session_state["current_page"] = "queue"
 if "case_reviews" not in st.session_state:
-    st.session_state["case_reviews"] = {}
+    from src.cache import load_case_cache
+    _reviews = {}
+    for _f in sorted(Path("data/customers").glob("*.json")):
+        with open(_f) as _fh:
+            _cd = json.load(_fh)
+        _cid = _cd["case_id"]
+        _cached = load_case_cache(_cid)
+        if _cached:
+            _sr, _sv, _cs = _cached
+            class _S:
+                def __init__(self, v): self.values = v
+            _reviews[_cid] = {
+                "review_state": _S(_sv),
+                "step_results": _sr,
+                "current_step": _cs,
+                "session_memory": None,
+                "thread_config": {"configurable": {"thread_id": _cid}},
+                "from_cache": True,
+            }
+        else:
+            _reviews[_cid] = {
+                "review_state": None,
+                "step_results": [],
+                "current_step": "ready",
+                "session_memory": None,
+            }
+    st.session_state["case_reviews"] = _reviews
 
 
 def go_to_case(case_id: str, case_data: dict):

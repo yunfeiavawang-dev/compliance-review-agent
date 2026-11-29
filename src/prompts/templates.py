@@ -40,17 +40,17 @@ Steps:
    - "conditional" — only non-critical documents are missing → proceed with risk flag
    - "complete" — all documents present → proceed normally
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each string value under 2 sentences:
 {{
     "documents_complete": true/false,
-    "missing_documents": ["list of ALL missing items"],
-    "critical_missing": ["list of CRITICAL missing documents only"],
-    "non_critical_missing": ["list of NON-CRITICAL missing documents only"],
+    "missing_documents": ["short item names only"],
+    "critical_missing": ["short item names only"],
+    "non_critical_missing": ["short item names only"],
     "intake_status": "blocked/conditional/complete",
-    "document_issues": ["list of issues with provided documents"],
-    "verification_notes": ["notes about each document"],
+    "document_issues": ["brief issue"],
+    "verification_notes": ["doc: status"],
     "can_proceed": true/false,
-    "summary": "brief summary of completeness check"
+    "summary": "one sentence"
 }}"""
 
 SCREENING_PROMPT = """Conduct sanctions, PEP, and adverse media screening analysis.
@@ -73,23 +73,17 @@ Analyze the screening results and determine:
 2. If there are potential matches, assess whether they should be dismissed or escalated
 3. Cite the specific screening procedure requirements
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each string value under 2 sentences:
 {{
     "sanctions_result": "clear/potential_match/confirmed_match",
     "pep_result": "clear/potential_match/confirmed_match",
     "adverse_media_result": "clear/potential_match/confirmed_match",
     "screening_details": [
-        {{
-            "type": "sanctions/pep/adverse_media",
-            "result": "clear/potential_match/confirmed_match",
-            "analysis": "detailed analysis",
-            "action_required": "none/investigate/escalate/block",
-            "policy_reference": "specific policy citation"
-        }}
+        {{"type": "sanctions/pep/adverse_media", "result": "clear/match", "analysis": "one sentence", "action_required": "none/investigate/escalate", "policy_reference": "policy §section"}}
     ],
     "overall_screening_clear": true/false,
     "escalation_required": true/false,
-    "summary": "brief screening summary"
+    "summary": "one sentence"
 }}"""
 
 RISK_ASSESSMENT_PROMPT = """Perform a risk assessment for this customer using the PRFG risk rating matrix.
@@ -132,14 +126,14 @@ Scoring guidance per factor:
 Then calculate the total score and determine the risk rating.
 Check for any automatic override conditions (PEP, sanctions match → automatic high risk regardless of score).
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each justification under 1 sentence:
 {{
     "scores": {{
-        "customer_type": {{"score": 1-3, "justification": "reason"}},
-        "geography": {{"score": 1-3, "justification": "reason"}},
-        "product_service": {{"score": 1-3, "justification": "reason"}},
-        "transaction_pattern": {{"score": 1-3, "justification": "reason"}},
-        "source_of_funds": {{"score": 1-3, "justification": "reason"}}
+        "customer_type": {{"score": 1-3, "justification": "one sentence"}},
+        "geography": {{"score": 1-3, "justification": "one sentence"}},
+        "product_service": {{"score": 1-3, "justification": "one sentence"}},
+        "transaction_pattern": {{"score": 1-3, "justification": "one sentence"}},
+        "source_of_funds": {{"score": 1-3, "justification": "one sentence"}}
     }},
     "total_score": N,
     "calculated_rating": "low/medium/high",
@@ -147,7 +141,7 @@ Respond in this JSON format:
     "override_reason": "reason if override applied",
     "final_rating": "low/medium/high",
     "due_diligence_level": "standard/enhanced",
-    "summary": "brief risk assessment summary"
+    "summary": "one sentence"
 }}"""
 
 STANDARD_REVIEW_PROMPT = """Conduct a standard due diligence review for this low/medium risk customer.
@@ -173,16 +167,16 @@ Review all gathered information and provide a recommendation:
 2. Check for any remaining concerns or questions
 3. Provide a clear recommendation with supporting evidence
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each value concise (1-2 sentences max):
 {{
     "cdd_requirements_met": true/false,
-    "findings": ["list of key findings"],
-    "concerns": ["any remaining concerns"],
+    "findings": ["brief finding"],
+    "concerns": ["brief concern"],
     "recommendation": "approve/reject/request_more_info",
-    "rationale": "detailed rationale with policy citations",
-    "conditions": ["any conditions for approval"],
-    "monitoring_recommendations": "recommended ongoing monitoring approach",
-    "sources_cited": [{{"document": "doc name", "section": "section", "version": "version"}}]
+    "rationale": "2 sentences max with policy citation",
+    "conditions": ["brief condition"],
+    "monitoring_recommendations": "one sentence",
+    "sources_cited": [{{"document": "name", "section": "§N", "version": "vN"}}]
 }}"""
 
 EDD_PROMPT = """Conduct Enhanced Due Diligence (EDD) for this high-risk customer.
@@ -209,19 +203,19 @@ Perform enhanced due diligence analysis:
 3. Determine if additional information is needed
 4. Provide a detailed recommendation for the Compliance Review Committee
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each value concise (1-2 sentences max):
 {{
-    "source_of_wealth_assessment": "analysis of declared wealth sources",
-    "source_of_funds_assessment": "analysis of funding sources",
-    "additional_info_needed": ["list of additional information required"],
-    "risk_mitigants": ["any factors that reduce risk"],
-    "risk_amplifiers": ["factors that increase concern"],
-    "findings": ["key EDD findings"],
+    "source_of_wealth_assessment": "1-2 sentences",
+    "source_of_funds_assessment": "1-2 sentences",
+    "additional_info_needed": ["brief item"],
+    "risk_mitigants": ["brief factor"],
+    "risk_amplifiers": ["brief factor"],
+    "findings": ["brief finding"],
     "recommendation": "approve_with_conditions/reject/request_more_info/escalate",
-    "rationale": "detailed rationale with policy citations",
-    "proposed_monitoring": "enhanced monitoring measures if approved",
-    "senior_approval_justification": "justification for senior management",
-    "sources_cited": [{{"document": "doc name", "section": "section", "version": "version"}}]
+    "rationale": "2 sentences max with policy citation",
+    "proposed_monitoring": "one sentence",
+    "senior_approval_justification": "one sentence",
+    "sources_cited": [{{"document": "name", "section": "§N", "version": "vN"}}]
 }}"""
 
 DECISION_SUMMARY_PROMPT = """Generate a final review decision summary.
@@ -243,14 +237,14 @@ Compile a final decision summary that:
 4. Notes any conditions or monitoring requirements
 5. Provides a clear audit trail
 
-Respond in this JSON format:
+Respond in COMPACT JSON only — keep each value concise (1-2 sentences max):
 {{
     "decision": "approve/reject/request_more_info/escalate",
-    "rationale": "comprehensive decision rationale",
-    "key_findings": ["ordered list of key findings"],
-    "policy_references": [{{"policy": "name", "section": "section", "relevance": "how it applies"}}],
-    "conditions": ["conditions for approval, if any"],
-    "monitoring_plan": "ongoing monitoring recommendations",
-    "next_review_date": "recommended next review date",
-    "escalation_note": "note if further escalation needed"
+    "rationale": "2 sentences max",
+    "key_findings": ["brief finding"],
+    "policy_references": [{{"policy": "name", "section": "§N", "relevance": "one sentence"}}],
+    "conditions": ["brief condition"],
+    "monitoring_plan": "one sentence",
+    "next_review_date": "YYYY-MM-DD",
+    "escalation_note": "one sentence or empty"
 }}"""

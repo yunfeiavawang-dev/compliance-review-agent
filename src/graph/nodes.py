@@ -113,26 +113,15 @@ def _real_evidence(docs: Any) -> list:
     return [d for d in (docs or []) if d and d != "self_declaration_only"]
 
 
-REACT_TOOLS_DESCRIPTION = """You have these tools. IMPORTANT: You MUST respond with ONLY a valid JSON object — no prose, no explanation outside the JSON.
+REACT_TOOLS_DESCRIPTION = """RESPOND WITH JSON ONLY. Call ONE tool per turn:
 
-Call ONE tool per turn using the exact JSON format:
+1. search_policy: {"tool": "search_policy", "query": "search terms"}
+2. check_document: {"tool": "check_document", "doc_type": "passport|utility_bill|..."}
+3. assess_risk_factor: {"tool": "assess_risk_factor", "factor": "geography|customer_type|..."}
+4. search_precedent: {"tool": "search_precedent", "query": "search terms"}
+5. final_answer: {"tool": "final_answer", "recommendation": "approve|reject|request_more_info|escalate|approve_with_conditions", "rationale": "2 sentences", "findings": ["brief"], "confidence": 0.0-1.0, "sources_cited": ["source"]}
 
-1. search_policy — Query the compliance knowledge base.
-   {"tool": "search_policy", "query": "your search query"}
-
-2. check_document — Inspect a submitted document.
-   {"tool": "check_document", "doc_type": "passport|utility_bill|certificate_of_incorporation|..."}
-
-3. assess_risk_factor — Deep-dive into a risk factor.
-   {"tool": "assess_risk_factor", "factor": "geography|customer_type|transaction_pattern|..."}
-
-4. search_precedent — Search past case reviews.
-   {"tool": "search_precedent", "query": "your search query"}
-
-5. final_answer — Provide your conclusion (use when ready).
-   {"tool": "final_answer", "recommendation": "approve|reject|request_more_info|escalate|approve_with_conditions", "rationale": "...", "findings": [...], "confidence": 0.0-1.0, "sources_cited": [...]}
-
-RESPOND WITH JSON ONLY. No markdown, no text before or after the JSON object."""
+JSON ONLY — no prose, no markdown."""
 
 
 class NodeRunner:

@@ -30,6 +30,7 @@ def chat_completion(client: OpenAI, model: str, messages: list[dict], temperatur
                 messages=messages,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                extra_body={"thinking": {"type": "disabled"}},
             )
             content = response.choices[0].message.content
             usage = response.usage
