@@ -4,43 +4,106 @@
   "relationship_tenure_years": 5.7,
   "customer_segment": "mass_affluent",
   "relationship_manager": "RM-SG-042",
-  "products_held": ["savings", "credit_card", "fx_trading"],
-
+  "products_held": [
+    "savings",
+    "credit_card",
+    "fx_trading"
+  ],
   "transaction_summary": {
     "avg_monthly_inflow": 45000,
     "avg_monthly_outflow": 38000,
     "max_single_transaction": 180000,
     "cross_border_tx_pct": 0.35,
-    "primary_counterparty_countries": ["Japan", "Singapore", "Hong Kong"],
+    "primary_counterparty_countries": [
+      "Japan",
+      "Singapore",
+      "Hong Kong"
+    ],
     "cash_deposit_frequency": "rare",
     "unusual_pattern_flags": 0
   },
-
   "risk_events": [],
-
   "compliance_history": {
     "previous_kyc_reviews": 2,
     "last_kyc_date": "2022-03-20",
     "last_kyc_outcome": "approved",
     "last_risk_rating": "low",
-    "risk_rating_trajectory": ["low", "low"],
+    "risk_rating_trajectory": [
+      "low",
+      "low"
+    ],
     "sar_filed": false,
     "regulatory_inquiries": 0
   },
-
   "service_summary": {
     "total_interactions": 15,
     "complaints": 0,
     "account_freezes": 0,
     "login_anomalies": 0
   },
-
   "external_data": {
     "credit_score": 720,
     "other_bank_loans": 0,
     "bankruptcy_records": false,
     "litigation_records": 0
   },
-
-  "internal_tags": ["high_value_client"]
+  "internal_tags": [
+    "high_value_client"
+  ],
+  "review_history": [
+    {
+      "case_id": "KYC-2024-001",
+      "decision": "approve",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 5.7yr relationship, last KYC=approved",
+        "Sanctions, PEP, and adverse media screening are clear, with no potential matches requiring escalation under KYC Policy v3.2 \u00a76.1.",
+        "Total score of 7 yields low risk with standard CDD under GDL-RRM-001 v1.5, with no override triggered.",
+        "Standard CDD documents are verified: national ID, utility bill, and tax certificate.",
+        "Sanctions, PEP, and adverse-media screening are clear with no required escalation."
+      ],
+      "conditions": [
+        "Continue periodic CDD refresh and transaction monitoring in line with KYC Policy v3.2 and GDL-RRM-001 v1.5.",
+        "Review material deviations from declared salary-credit/personal-savings activity or cross-border patterns during ongoing monitoring."
+      ],
+      "reviewed_at": "2026-11-29T10:40:53.009616+00:00"
+    },
+    {
+      "case_id": "KYC-2024-001",
+      "decision": "approve",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 5.7yr relationship, last KYC=approved",
+        "No sanctions, PEP, or adverse-media matches are identified, so no escalation is required under the cited screening procedures.",
+        "Overall score is 7, resulting in low risk and standard CDD, with no override applied, under Customer Risk Rating Matrix and Classification Guide v1.5.",
+        "National ID, utility bill, and tax certificate are verified and meet standard individual CDD evidence requirements.",
+        "Sanctions, PEP, and adverse-media screenings are clear with no required escalation."
+      ],
+      "conditions": [
+        "Conduct periodic transaction monitoring to confirm activity remains consistent with salary crediting, personal savings, and disclosed cross-border counterparties.",
+        "Refresh CDD at the next scheduled review or upon material change in risk profile under KYC Policy v3.2."
+      ],
+      "reviewed_at": "2026-11-29T10:47:13.145682+00:00"
+    },
+    {
+      "case_id": "KYC-2024-001",
+      "decision": "approve",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 5.7yr relationship, last KYC=approved",
+        "Sanctions, PEP, and adverse media screening are clear, with no potential matches or escalation required under the cited procedures.",
+        "Overall score is 7, resulting in low risk and standard CDD under Customer Risk Rating Matrix and Classification Guide v1.5.",
+        "Documents verified: national ID, utility bill, and tax certificate; SOF support includes employment letter and three months\u2019 payslips.",
+        "Screening clear for UN, OFAC SDN, EU, local sanctions, PRFG watchlist, PEP/close associates, and adverse media."
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:52:55.799385+00:00"
+    }
+  ]
 }

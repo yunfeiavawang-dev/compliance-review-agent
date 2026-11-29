@@ -4,18 +4,24 @@
   "relationship_tenure_years": 3.0,
   "customer_segment": "mass_affluent",
   "relationship_manager": "RM-SG-055",
-  "products_held": ["savings", "investment_account", "credit_card"],
-
+  "products_held": [
+    "savings",
+    "investment_account",
+    "credit_card"
+  ],
   "transaction_summary": {
     "avg_monthly_inflow": 80000,
     "avg_monthly_outflow": 65000,
     "max_single_transaction": 250000,
     "cross_border_tx_pct": 0.55,
-    "primary_counterparty_countries": ["Japan", "Hong Kong", "Singapore"],
+    "primary_counterparty_countries": [
+      "Japan",
+      "Hong Kong",
+      "Singapore"
+    ],
     "cash_deposit_frequency": "none",
     "unusual_pattern_flags": 1
   },
-
   "risk_events": [
     {
       "date": "2023-06-10",
@@ -25,30 +31,91 @@
       "reviewed_by": "Compliance Officer CO-015"
     }
   ],
-
   "compliance_history": {
     "previous_kyc_reviews": 1,
     "last_kyc_date": "2021-09-01",
     "last_kyc_outcome": "approved",
     "last_risk_rating": "low",
-    "risk_rating_trajectory": ["low", "medium"],
+    "risk_rating_trajectory": [
+      "low",
+      "medium"
+    ],
     "sar_filed": false,
     "regulatory_inquiries": 0
   },
-
   "service_summary": {
     "total_interactions": 12,
     "complaints": 0,
     "account_freezes": 0,
     "login_anomalies": 0
   },
-
   "external_data": {
     "credit_score": 710,
     "other_bank_loans": 1,
     "bankruptcy_records": false,
     "litigation_records": 0
   },
-
-  "internal_tags": ["expat_professional"]
+  "internal_tags": [
+    "expat_professional"
+  ],
+  "review_history": [
+    {
+      "case_id": "KYC-2024-004",
+      "decision": "approve_with_conditions",
+      "risk_rating": "medium",
+      "risk_score": 9,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 3.0yr relationship, last KYC=approved",
+        "Sanctions, PEP, and adverse-media screening are clear, with no escalation required under KYC Policy v3.2 \u00a76 and PRO-SAN-001 v2.1.",
+        "Overall medium risk based on cross-border investment activity, with clear screening results and well-documented salaried source of funds.",
+        "Passport, utility bill, and tax certificate are verified.",
+        "Sanctions, PEP, and adverse-media screenings are clear with no required action under KYC Policy v3.2 \u00a76.1 and Sanctions and Watchlist Screening Procedures v2.1 \u00a71."
+      ],
+      "conditions": [
+        "Obtain completed source-of-wealth declaration and supporting evidence for accumulated savings and initial SGD 200,000 deposit.",
+        "Apply standard medium-risk ongoing monitoring and periodic review under GDL-RRM-001 v1.5, including continued monitoring of Japan, Hong Kong, and Singapore cross-border activity."
+      ],
+      "reviewed_at": "2026-11-29T10:43:25.364639+00:00"
+    },
+    {
+      "case_id": "KYC-2024-004",
+      "decision": "approve",
+      "risk_rating": "medium",
+      "risk_score": 9,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 3.0yr relationship, last KYC=approved",
+        "Fresh sanctions, PEP, and adverse media screening produced no matches or escalation triggers under KYC Policy v3.2 and Sanctions and Watchlist Screening Procedures v2.1.",
+        "Total score of 9 yields medium risk under GDL-RRM-001 v1.5, requiring standard CDD with enhanced monitoring; source-of-wealth documentation remains incomplete and should be obtained before approval.",
+        "Standard CDD requirements appear satisfied: passport, utility bill, tax certificate, employment letter, and six months of payslips are verified or documented.",
+        "Sanctions, PEP, and adverse-media results are clear with no required action under KYC Policy v3.2 \u00a76.1 and Sanctions and Watchlist Screening Procedures v2.1 \u00a71."
+      ],
+      "conditions": [
+        "Continue periodic monitoring of cross-border Japan/Hong Kong/Singapore flows and FX activity against the declared investment purpose.",
+        "Refresh CDD and obtain updated source-of-funds/wealth documentation if transaction volumes materially exceed the declared monthly deposits/withdrawals or risk profile changes."
+      ],
+      "reviewed_at": "2026-11-29T10:49:16.059826+00:00"
+    },
+    {
+      "case_id": "KYC-2024-004",
+      "decision": "approve_with_conditions",
+      "risk_rating": "medium",
+      "risk_score": 9,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 3.0yr relationship, last KYC=approved",
+        "Sanctions, PEP, and adverse media screening are clear, with no potential matches requiring escalation under the cited procedures.",
+        "The customer is medium risk based on cross-border investment activity, with clear screening results and well-documented salaried source of funds.",
+        "Passport, utility bill, and tax certificate are verified and support standard CDD identity/address verification under KYC Policy v3.2.",
+        "Sanctions, PEP, and adverse-media screening are clear with no required action under KYC Policy v3.2 \u00a76.1 and Sanctions and Watchlist Screening Procedures v2.1 \u00a71."
+      ],
+      "conditions": [
+        "Obtain completed source-of-wealth declaration and supporting explanation before account activation or within the policy-defined remediation period.",
+        "Confirm source and accumulation basis for the SGD 200,000 initial deposit, including bank statement or savings evidence if required by KYC Policy v3.2 source-of-funds/wealth procedures.",
+        "Apply ongoing monitoring appropriate to medium risk, including review of cross-border Singapore/Japan/Hong Kong flows and any recurrence of FX-volume alerts."
+      ],
+      "reviewed_at": "2026-11-29T10:55:39.659829+00:00"
+    }
+  ]
 }

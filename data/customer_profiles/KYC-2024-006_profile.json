@@ -4,43 +4,100 @@
   "relationship_tenure_years": 6.3,
   "customer_segment": "mass",
   "relationship_manager": "RM-SG-071",
-  "products_held": ["savings", "credit_card"],
-
+  "products_held": [
+    "savings",
+    "credit_card"
+  ],
   "transaction_summary": {
     "avg_monthly_inflow": 30000,
     "avg_monthly_outflow": 25000,
     "max_single_transaction": 60000,
     "cross_border_tx_pct": 0.05,
-    "primary_counterparty_countries": ["Singapore"],
+    "primary_counterparty_countries": [
+      "Singapore"
+    ],
     "cash_deposit_frequency": "none",
     "unusual_pattern_flags": 0
   },
-
   "risk_events": [],
-
   "compliance_history": {
     "previous_kyc_reviews": 1,
     "last_kyc_date": "2021-06-15",
     "last_kyc_outcome": "approved",
     "last_risk_rating": "low",
-    "risk_rating_trajectory": ["low"],
+    "risk_rating_trajectory": [
+      "low"
+    ],
     "sar_filed": false,
     "regulatory_inquiries": 0
   },
-
   "service_summary": {
     "total_interactions": 8,
     "complaints": 0,
     "account_freezes": 0,
     "login_anomalies": 0
   },
-
   "external_data": {
     "credit_score": 740,
     "other_bank_loans": 1,
     "bankruptcy_records": false,
     "litigation_records": 0
   },
-
-  "internal_tags": []
+  "internal_tags": [],
+  "review_history": [
+    {
+      "case_id": "KYC-2024-006",
+      "decision": "approve",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: tax document (category C). Issues: passport expired on 2024-11-19. Customer profile loaded: 6.3yr relationship, last KYC=approved. LLM assessment: Individual submission meets CDD Guidelines v1.8 \u00a73 document requirements with two verified ID categories and signed declarations, subject to monitoring the near-term passport expiry.",
+        "No sanctions, PEP, or adverse-media matches were identified, so no escalation is required under the cited screening procedures.",
+        "Overall low risk with standard CDD, while transaction volumes should be monitored for consistency with the stated savings purpose under KYC Policy v3.2 Section 4 and CDD Guidelines v1.8 Section 6.",
+        "Risk score +1: proceeding with incomplete non-critical documents",
+        "Identity and address verification complete using valid passport and 2024-09-15 PUB utility bill."
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:42:41.151271+00:00"
+    },
+    {
+      "case_id": "KYC-2024-006",
+      "decision": "approve_with_conditions",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: tax document (category C). Issues: passport expired on 2024-11-19. Customer profile loaded: 6.3yr relationship, last KYC=approved. LLM assessment: Individual submission meets CDD Guidelines v1.8 Section 3 document requirements with one valid Category A ID, one Category B address proof, and signed declarations; no missing critical or non-critical documents.",
+        "All sanctions, PEP, and adverse media screens are clear with no matches requiring escalation under KYC Policy v3.2 \u00a76 and PRO-SAN-001 v2.1.",
+        "Overall low risk with standard CDD appropriate, though analysts should reconcile historical transaction volumes against the stated lower expected account activity.",
+        "Risk score +1: proceeding with incomplete non-critical documents",
+        "Passport and PUB utility bill are verified valid Category A/B documents, and signed consent/declaration dated 2024-10-01 is present."
+      ],
+      "conditions": [
+        "Monitor first 6 months of account activity against declared emergency-fund purpose and expected SGD 5,000 monthly deposit / SGD 2,000 withdrawal profile.",
+        "Obtain explanation or updated source-of-funds evidence if recurring deposits materially exceed the declared profile or if the SGD 30,000 initial deposit cannot be reconciled to salary/savings."
+      ],
+      "reviewed_at": "2026-11-29T10:48:38.582911+00:00"
+    },
+    {
+      "case_id": "KYC-2024-006",
+      "decision": "approve_with_conditions",
+      "risk_rating": "low",
+      "risk_score": 7,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: tax document (category C). Issues: passport expired on 2024-11-19. Customer profile loaded: 6.3yr relationship, last KYC=approved. LLM assessment: Individual submission meets the two-category ID and signed-declaration requirements under CDD Guidelines v1.8 \u00a73, so review may proceed with an upcoming passport-expiry follow-up flag.",
+        "All sanctions, PEP, and adverse media screenings are clear with no matches requiring escalation under KYC Policy v3.2 \u00a76 and PRO-SAN-001 v2.1.",
+        "Overall low risk with standard CDD, though analysts should reconcile historical transaction volumes against the stated savings purpose under CDD Guidelines v1.8 Section 6.",
+        "Risk score +1: proceeding with incomplete non-critical documents",
+        "Category A passport and Category B utility bill are verified and unexpired/current."
+      ],
+      "conditions": [
+        "Obtain and verify evidence supporting the SGD 30,000 initial deposit transfer from the OCBC savings account before or promptly after account activation.",
+        "Apply enhanced post-onboarding transaction monitoring for 6 months and review any activity inconsistent with expected monthly deposits of SGD 5,000 and withdrawals of SGD 2,000."
+      ],
+      "reviewed_at": "2026-11-29T10:55:00.605849+00:00"
+    }
+  ]
 }

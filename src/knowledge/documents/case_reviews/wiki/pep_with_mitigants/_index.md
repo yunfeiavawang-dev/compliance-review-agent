@@ -46,35 +46,13 @@
    - Source of wealth cannot be independently verified
    - Business activities appear connected to political role
 
-## Case Examples
+## Case Records
 
-### Example 1: Retired Deputy Minister — Approved with Conditions
-
-- **Profile:** Malaysian former Deputy Minister of Trade (KYC-2024-005 pattern), retired 6+ years, chairman of family conglomerate (est. 1992, predates political career by 18 years)
-- **AI Decision:** Approve with conditions — strong mitigants identified
-- **Human Decision:** Approve with conditions: enhanced monitoring, annual PEP review, SoF verification for transactions > MYR 500,000
-- **Key Findings:**
-  - PEP status self-declared — demonstrates transparency
-  - Sanctions clear on all lists; adverse media clear
-  - Source of wealth documented: audited financials (Ibrahim Holdings), company annual report, property title deeds
-  - Family business established 1992, political career started 2010 — business predates politics by 18 years
-  - Risk score: 12/15 (high) — driven entirely by PEP status
-- **Lesson:** A retired PEP with clean screening, documented wealth from a pre-existing family business, and transparent self-declaration meets the threshold for conditional approval. Escalation would be overly conservative and wastes compliance committee bandwidth.
-
-### Example 2: Recently Retired Official — Escalated
-
-- **Profile:** Former government advisor, left office 18 months ago, source of wealth is self-declaration only
-- **AI Decision:** Escalate — within cooling-off period and unverified wealth
-- **Human Decision:** Agreed — escalated to compliance committee
-- **Key Findings:** Cooling-off period not elapsed; no independent wealth verification available
-- **Lesson:** The cooling-off period and wealth documentation requirements are conjunctive — both must be met for conditional approval.
-
-### Example 3: PEP Not Declared — Discovered During Screening
-
-- **Profile:** Customer did not declare PEP status; screening revealed former advisory role in regional government
-- **AI Decision:** Escalate — undisclosed PEP status is a transparency red flag
-- **Human Decision:** Escalate — non-disclosure adds concern regardless of other mitigants
-- **Lesson:** Failure to declare PEP status is an independent risk factor. Even if all other mitigants are strong, the non-disclosure raises questions about the customer's transparency and must be addressed before any approval.
+| Case | ID | Summary |
+|------|----|---------|
+| [Example 1: Retired Deputy Minister — Approved with Conditions](case_PEP-001.md) | CASE-PEP-001 | Example 1: Retired Deputy Minister — Approved with Conditions |
+| [Example 2: Recently Retired Official — Escalated](case_PEP-002.md) | CASE-PEP-002 | Example 2: Recently Retired Official — Escalated |
+| [Example 3: PEP Not Declared — Discovered During Screening](case_PEP-003.md) | CASE-PEP-003 | Example 3: PEP Not Declared — Discovered During Screening |
 
 ## Common Pitfalls
 

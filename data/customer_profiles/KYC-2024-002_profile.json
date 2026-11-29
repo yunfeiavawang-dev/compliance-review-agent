@@ -1,0 +1,50 @@
+{
+  "customer_id": "CUST-KYC-2024-002",
+  "review_history": [
+    {
+      "case_id": "KYC-2024-002",
+      "decision": "escalate",
+      "risk_rating": "high",
+      "risk_score": 14,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: audited financial statements, Latest audited financial statements. No prior bank relationship \u2014 new customer. LLM assessment: Blocked under CDD Guidelines v1.8 \u00a73 because a critical beneficial ownership/UBO declaration is incomplete, while missing audited financials are a non-critical gap requiring follow-up.",
+        "Sanctions screening appears clear based on available information, but onboarding should not be treated as fully cleared until documented screening results and natural-party PEP/adverse-media checks are completed under KYC Policy v3.2 \u00a76.1.",
+        "High-risk rating requires EDD, including ownership verification, BVI/geographic risk review, source-of-wealth evidence, and enhanced transaction monitoring under KYC Policy v3.2 \u00a74, CDD Guidelines v1.8 \u00a76, and GDL-RRM-001 v1.5.",
+        "Risk score +1: proceeding with incomplete non-critical documents"
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:45:18.515205+00:00"
+    },
+    {
+      "case_id": "KYC-2024-002",
+      "decision": "escalate",
+      "risk_rating": "high",
+      "risk_score": 13,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: audited financial statements, Audited financial statements. Customer profile loaded: ?yr relationship, last KYC=?. LLM assessment: Submission is blocked under CDD Guidelines v1.8 Section 3 because the beneficial ownership/UBO declaration is incomplete, while missing audited financials are a non-critical gap requiring follow-up.",
+        "Entity-level sanctions and adverse media screening appear clear, but onboarding remains incomplete until PEP and sanctions screening is performed on beneficial owners, directors, and authorized signatories under KYC Policy v3.2 \u00a76.1.",
+        "High risk is driven by BVI incorporation, multi-jurisdiction cross-border activity, limited corporate substance, and incomplete source-of-wealth evidence, requiring EDD under GDL-RRM-001 v1.5 and CDD Guidelines v1.8.",
+        "Risk score +1: proceeding with incomplete non-critical documents"
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:51:16.800064+00:00"
+    },
+    {
+      "case_id": "KYC-2024-002",
+      "decision": "escalate",
+      "risk_rating": "high",
+      "risk_score": 12,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "CONDITIONAL \u2014 non-critical missing: audited financial statements, Audited financial statements. Customer profile loaded: ?yr relationship, last KYC=?. LLM assessment: Blocked under CDD Guidelines v1.8 \u00a73 because the corporate file lacks a complete beneficial ownership/UBO declaration, while missing audited financials are non-critical and require follow-up.",
+        "No sanctions or adverse-media match is evident, but screening cannot be treated as fully clear until UBO, director, and controlling-party details are obtained and screened.",
+        "Per GDL-RRM-001 v1.5 and CDD Guidelines v1.8 Section 6.1, the customer is medium risk requiring standard CDD with enhanced monitoring, while BVI incorporation and missing source-of-wealth information should be escalated for review.",
+        "Risk score +1: proceeding with incomplete non-critical documents"
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:57:14.746973+00:00"
+    }
+  ]
+}

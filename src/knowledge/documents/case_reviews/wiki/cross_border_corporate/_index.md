@@ -54,35 +54,13 @@
    - Operations in comprehensively sanctioned countries (PRO-SAN-001 §6.1)
    - Shell company indicators per AML Handbook §3.4
 
-## Case Examples
+## Case Records
 
-### Example 1: Singapore Tech Company — Approved (Clean)
-
-- **Profile:** Singapore-incorporated IT consulting firm (KYC-2024-007 pattern), 2 Singaporean co-founders (60/40 split), both identified with NRIC, government contracts
-- **AI Decision:** Approve — all documents complete, transparent ownership, clean screening
-- **Human Decision:** Approve
-- **Key Findings:**
-  - All 5 required corporate documents provided and verified (certificate of incorporation, memorandum, board resolution, audited financials by KPMG, business license)
-  - Both UBOs above 25% threshold, both identified with valid ID
-  - Transaction countries (SG, MY, IN) consistent with regional IT consulting
-  - Risk score: 6/15 (low)
-- **Lesson:** Clean corporate structures with transparent ownership, complete documentation, and consistent transaction patterns should be processed efficiently through standard CDD.
-
-### Example 2: Multi-Jurisdiction Trading Company — Approved with Conditions
-
-- **Profile:** Corporate entity incorporated in Singapore with subsidiaries in Malaysia and Indonesia, trading in APAC markets
-- **AI Decision:** Approve with conditions — multi-jurisdiction adds moderate geographic risk
-- **Human Decision:** Approve with conditions: quarterly transaction country review, annual ownership verification
-- **Key Findings:** Ownership traceable to two levels; all UBOs identified; business rationale for multi-jurisdiction structure clear (regional trading); audited financials provided
-- **Lesson:** Multi-jurisdiction is not automatically high-risk when the business rationale is clear and ownership is transparent. Set monitoring conditions proportional to complexity.
-
-### Example 3: Offshore Holding Company — Escalated
-
-- **Profile:** BVI-incorporated holding company with subsidiaries in 4 jurisdictions, nominee directors, single UBO identified through 3 layers of holding entities
-- **AI Decision:** Escalate — complex structure, nominee directors, opacity jurisdiction
-- **Human Decision:** Escalate to compliance committee
-- **Key Findings:** Nominee directors per AML Handbook §3.4; BVI is an opacity-risk jurisdiction; 3-layer ownership makes ongoing monitoring difficult; no clear business rationale for the structure complexity
-- **Lesson:** When the structure complexity exceeds what the business requires, treat the complexity itself as a red flag. Per RETRO-2024-W48 §3.2, do not rely solely on the 25% threshold — look for nominee arrangements at any level.
+| Case | ID | Summary |
+|------|----|---------|
+| [Example 1: Singapore Tech Company — Approved (Clean)](case_XBCORP-001.md) | CASE-XBCORP-001 | Example 1: Singapore Tech Company — Approved (Clean) |
+| [Example 2: Multi-Jurisdiction Trading Company — Approved with Conditions](case_XBCORP-002.md) | CASE-XBCORP-002 | Example 2: Multi-Jurisdiction Trading Company — Approved with Conditions |
+| [Example 3: Offshore Holding Company — Escalated](case_XBCORP-003.md) | CASE-XBCORP-003 | Example 3: Offshore Holding Company — Escalated |
 
 ## Common Pitfalls
 

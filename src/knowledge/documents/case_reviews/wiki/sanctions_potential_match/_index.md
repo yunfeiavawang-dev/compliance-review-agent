@@ -42,34 +42,13 @@ When resolving a potential match, compare ALL available secondary identifiers:
 
 A match is dismissed when **at least two** secondary identifiers clearly diverge from the listed individual. Record which identifiers were compared and the conclusion.
 
-## Case Examples
+## Case Records
 
-### Example 1: Russian National — Potential Match (82%), Escalated
-
-- **Profile:** Russian business owner (KYC-2024-003 pattern), name matched EU sanctions list at 82% confidence. Same DOB year (1972), same nationality (Russian).
-- **AI Decision:** Escalate to compliance committee — multiple compounding risk factors
-- **Human Decision:** Escalate — could not dismiss match within 48 hours
-- **Key Findings:**
-  - Listed individual: DOB 1972-03-22; customer DOB: 1972-07-14 — same year, different month
-  - Both Russian nationals — nationality match is inconclusive
-  - Customer in petrochemical business; listed individual designated for energy sector association
-  - Adverse media regarding Dubai property investigation added further concern
-- **Lesson:** When DOB year matches and the customer's business sector aligns with the sanctioned individual's designation reason, the match cannot be dismissed on DOB divergence alone. Escalation was correct.
-
-### Example 2: Transliteration False Positive — Cleared
-
-- **Profile:** Individual with common name returning transliteration variant match at 85%
-- **AI Decision:** Request enhanced verification
-- **Human Decision:** Clear — DOB (10 years apart) and nationality (different countries) both diverged
-- **Key Findings:** Per RETRO-2024-W48 §3.3, the match was caused by Cyrillic-Latin transliteration of a common surname
-- **Lesson:** When both DOB and nationality clearly diverge, the match can be dismissed. Record the two divergent identifiers in the review notes.
-
-### Example 3: Common Name Match — Cleared After Verification
-
-- **Profile:** East Asian individual with common name matching a PEP database entry at 78%
-- **AI Decision:** Flag for verification
-- **Human Decision:** Clear — different date of birth (15 years apart), different country of residence
-- **Lesson:** Common names in certain regions produce high volumes of weak matches. The 70-79% range should be cleared efficiently but always with documented secondary-identifier comparison.
+| Case | ID | Summary |
+|------|----|---------|
+| [Example 1: Russian National — Potential Match (82%), Escalated](case_SANC-001.md) | CASE-SANC-001 | Example 1: Russian National — Potential Match (82%), Escalated |
+| [Example 2: Transliteration False Positive — Cleared](case_SANC-002.md) | CASE-SANC-002 | Example 2: Transliteration False Positive — Cleared |
+| [Example 3: Common Name Match — Cleared After Verification](case_SANC-003.md) | CASE-SANC-003 | Example 3: Common Name Match — Cleared After Verification |
 
 ## Common Pitfalls
 

@@ -9,17 +9,40 @@ call needed for the demo). In production, this could use an LLM to
 generate richer summaries, but keyword matching keeps it deterministic
 and auditable — important for compliance operations.
 
+Wiki folder layout:
+    wiki/
+      _index.md
+      <scenario_slug>/
+        _index.md          (scenario overview + case records table)
+        case_<ID>.md       (individual case records)
+      weekly_reviews/
+        weekly_review_<year>_w<week>.md
+
 Usage (batch):
-    from src.knowledge.wiki_builder import build_weekly_wiki_updates
+    from src.knowledge.wiki_builder import build_weekly_wiki_updates, write_wiki_updates
     updates = build_weekly_wiki_updates(closed_cases)
-    # updates: {"expired_documents": [...], "sanctions_potential_match": [...], ...}
+    write_wiki_updates(updates, wiki_dir="src/knowledge/documents/case_reviews/wiki")
 """
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
+
+WIKI_DIR_DEFAULT = "src/knowledge/documents/case_reviews/wiki"
+
+CASE_ID_PREFIXES: dict[str, str] = {
+    "expired_documents": "EXPDOC",
+    "sanctions_potential_match": "SANC",
+    "pep_with_mitigants": "PEP",
+    "cross_border_corporate": "XBCORP",
+    "false_positive_resolution": "FALSEPOS",
+    "rejection_grounds": "REJECT",
+    "unusual_transaction_patterns": "TXNPAT",
+}
 
 # Topic classification rules: keyword sets mapped to wiki slugs
 TOPIC_KEYWORDS: dict[str, list[str]] = {
@@ -44,6 +67,23 @@ TOPIC_KEYWORDS: dict[str, list[str]] = {
         "holding company", "beneficial_ownership", "nominee",
         "certificate_of_incorporation", "board_resolution",
         "shell company", "offshore",
+    ],
+    "false_positive_resolution": [
+        "false positive", "false_positive", "dismissed", "cleared",
+        "screening hit", "match dismissed", "secondary identifier",
+        "transliteration variant", "common name match",
+    ],
+    "rejection_grounds": [
+        "reject", "rejection", "declined", "document forgery",
+        "forgery", "MRZ", "cannot verify identity", "STR",
+        "suspicious transaction report", "confirmed_match",
+        "freeze", "mandatory rejection",
+    ],
+    "unusual_transaction_patterns": [
+        "layering", "structuring", "smurfing", "TBML",
+        "trade-based money laundering", "shell company",
+        "pass-through", "unusual transaction", "typology",
+        "transaction monitoring", "high-risk jurisdiction",
     ],
 }
 
@@ -149,3 +189,56 @@ def build_weekly_wiki_updates(
         key = topic or "uncategorized"
         updates.setdefault(key, []).append(entry)
     return updates
+
+
+def _next_case_number(scenario_dir: Path, prefix: str) -> int:
+    """Find the next available case number in a scenario folder."""
+    existing = list(scenario_dir.glob(f"case_{prefix}-*.md"))
+    if not existing:
+        return 1
+    numbers = []
+    for f in existing:
+        match = re.search(rf"case_{prefix}-(\d+)\.md$", f.name)
+        if match:
+            numbers.append(int(match.group(1)))
+    return max(numbers, default=0) + 1
+
+
+def write_wiki_updates(
+    updates: dict[str, list[str]],
+    wiki_dir: str = WIKI_DIR_DEFAULT,
+) -> list[str]:
+    """Write classified case entries as individual files in the wiki folder hierarchy.
+
+    For each topic, creates the scenario folder if needed and writes each
+    entry as a standalone case_<PREFIX>-<NNN>.md file. Returns the list
+    of files written.
+    """
+    wiki_path = Path(wiki_dir)
+    written: list[str] = []
+
+    for topic, entries in updates.items():
+        prefix = CASE_ID_PREFIXES.get(topic, topic.upper()[:6])
+        scenario_dir = wiki_path / topic
+        scenario_dir.mkdir(parents=True, exist_ok=True)
+
+        next_num = _next_case_number(scenario_dir, prefix)
+
+        for entry in entries:
+            case_id = f"CASE-{prefix}-{next_num:03d}"
+            filename = f"case_{prefix}-{next_num:03d}.md"
+
+            case_content = (
+                f"# Case Record {case_id}\n\n"
+                f"**Case Record ID:** {case_id}\n"
+                f"**Scenario:** {topic.replace('_', ' ').title()}\n\n"
+                f"---\n\n"
+                f"{entry}"
+            )
+
+            filepath = scenario_dir / filename
+            filepath.write_text(case_content, encoding="utf-8")
+            written.append(str(filepath))
+            next_num += 1
+
+    return written

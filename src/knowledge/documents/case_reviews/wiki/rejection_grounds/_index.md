@@ -26,26 +26,13 @@
 | Beneficial owner cannot be identified | MAS 626 §2.3 | Reject — must not establish relationship |
 | Funds suspected to relate to ML/TF | AML §6.1 | Reject + mandatory STR |
 
-## Case Examples
+## Case Records
 
-### Example 1: Document Fraud — Passport MRZ Failure
-**Pattern**: Individual applicant with passport that fails MRZ checksum verification. Manual inspection reveals lamination irregularities.
-
-**Decision**: REJECT. Per POL-KYC-001 §2.3, if identity documents show signs of tampering or forgery, the relationship must not proceed. No further CDD is required — document fraud alone is sufficient grounds. Must be referred to MLRO for SAR filing per AML §6.2.
-
-**Key principle**: Document fraud is an absolute rejection ground. Do not attempt to "work around" it by requesting alternative documents.
-
-### Example 2: Confirmed Sanctions Match
-**Pattern**: Customer name, date of birth, and nationality match a designated person on the OFAC SDN or EU consolidated list. Secondary identifiers (passport number, address) also match.
-
-**Decision**: REJECT immediately + freeze any existing assets + report to regulator. Per PRO-SAN-001 §5.2, a confirmed match must be escalated within 24 hours. The compliance officer must file a report with MAS/HKMA and freeze all related accounts.
-
-**Key principle**: Sanctions matches are non-negotiable. No amount of mitigants can override a confirmed sanctions designation.
-
-### Example 3: Inability to Establish Identity
-**Pattern**: Customer provides documents but they cannot be independently verified. Photo ID quality is poor, issuing authority cannot be contacted, or document is from a jurisdiction with no verification channels.
-
-**Decision**: REJECT per CDD §4.1 — if the bank cannot satisfactorily establish the customer's identity, the business relationship must not proceed. Consider whether the difficulty in verification itself is suspicious (STR consideration).
+| Case | ID | Summary |
+|------|----|---------|
+| [Example 1: Document Fraud — Passport MRZ Failure](case_REJECT-001.md) | CASE-REJECT-001 | Individual applicant with passport that fails MRZ checksum verification. Manual inspection reveals lamination irregularities. — REJECT. Per POL-KYC-001 §2.3, if identity documents show signs of tampering or forgery, the relationship must not proceed. No further CDD is required — document fraud alone is sufficient grounds. Must be referred to MLRO for SAR filing per AML §6.2. |
+| [Example 2: Confirmed Sanctions Match](case_REJECT-002.md) | CASE-REJECT-002 | Customer name, date of birth, and nationality match a designated person on the OFAC SDN or EU consolidated list. Secondary identifiers (passport number, address) also match. — REJECT immediately + freeze any existing assets + report to regulator. Per PRO-SAN-001 §5.2, a confirmed match must be escalated within 24 hours. The compliance officer must file a report with MAS/HKMA and freeze all related accounts. |
+| [Example 3: Inability to Establish Identity](case_REJECT-003.md) | CASE-REJECT-003 | Customer provides documents but they cannot be independently verified. Photo ID quality is poor, issuing authority cannot be contacted, or document is from a jurisdiction with no verification channels. — REJECT per CDD §4.1 — if the bank cannot satisfactorily establish the customer's identity, the business relationship must not proceed. Consider whether the difficulty in verification itself is suspicious (STR consideration). |
 
 ## Common Pitfalls
 

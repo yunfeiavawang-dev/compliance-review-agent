@@ -4,43 +4,111 @@
   "relationship_tenure_years": 2.1,
   "customer_segment": "sme",
   "relationship_manager": "RM-CB-022",
-  "products_held": ["business_current_account", "trade_finance"],
-
+  "products_held": [
+    "business_current_account",
+    "trade_finance"
+  ],
   "transaction_summary": {
     "avg_monthly_inflow": 120000,
     "avg_monthly_outflow": 105000,
     "max_single_transaction": 320000,
-    "cross_border_tx_pct": 0.30,
-    "primary_counterparty_countries": ["Singapore", "Malaysia", "India"],
+    "cross_border_tx_pct": 0.3,
+    "primary_counterparty_countries": [
+      "Singapore",
+      "Malaysia",
+      "India"
+    ],
     "cash_deposit_frequency": "none",
     "unusual_pattern_flags": 0
   },
-
   "risk_events": [],
-
   "compliance_history": {
     "previous_kyc_reviews": 1,
     "last_kyc_date": "2022-10-01",
     "last_kyc_outcome": "approved",
     "last_risk_rating": "low",
-    "risk_rating_trajectory": ["low"],
+    "risk_rating_trajectory": [
+      "low"
+    ],
     "sar_filed": false,
     "regulatory_inquiries": 0
   },
-
   "service_summary": {
     "total_interactions": 10,
     "complaints": 0,
     "account_freezes": 0,
     "login_anomalies": 0
   },
-
   "external_data": {
     "credit_score": 700,
     "other_bank_loans": 1,
     "bankruptcy_records": false,
     "litigation_records": 0
   },
-
-  "internal_tags": ["government_contractor"]
+  "internal_tags": [
+    "government_contractor"
+  ],
+  "review_history": [
+    {
+      "case_id": "KYC-2024-007",
+      "decision": "approve_with_conditions",
+      "risk_rating": "medium",
+      "risk_score": 10,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 2.1yr relationship, last KYC=approved",
+        "Screening is clear based on the supplied information, with no sanctions, PEP, or adverse-media escalation indicated under KYC Policy v3.2 \u00a76 and Sanctions Procedures v2.1.",
+        "Overall medium risk with standard CDD and enhanced monitoring based on a score of 10 under GDL-RRM-001 v1.5 and CDD Guidelines v1.8.",
+        "Verified corporate documents cover incorporation, constitution, board authority, financials, and licensing, but no beneficial-ownership register, UBO identification, or director/BO screening evidence is provided.",
+        "Sanctions, PEP, and adverse-media screening for the company are clear under KYC Policy v3.2 \u00a76.1 and Sanctions and Watchlist Screening Procedures v2.1 \u00a71, but the PEP screen expressly requires separate BO/director screening."
+      ],
+      "conditions": [
+        "Obtain and verify the corporate beneficial ownership register/UBO information and director identification before final account activation.",
+        "Complete sanctions, PEP, and adverse media screening for all identified beneficial owners and directors.",
+        "Obtain source-of-wealth declaration or supporting rationale if required by KYC Policy v3.2 for the medium-risk relationship.",
+        "Monitor initial account activity against expected monthly flows and the stated purpose of client payments and vendor settlements."
+      ],
+      "reviewed_at": "2026-11-29T10:41:53.498802+00:00"
+    },
+    {
+      "case_id": "KYC-2024-007",
+      "decision": "approve_with_conditions",
+      "risk_rating": "medium",
+      "risk_score": 10,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 2.1yr relationship, last KYC=approved",
+        "Sanctions, PEP, and adverse media screening are clear, with no escalation required under KYC Policy v3.2 \u00a76 and Sanctions and Watchlist Screening Procedures v2.1.",
+        "Medium risk with standard CDD plus enhanced monitoring, primarily due to trade finance exposure and regional cross-border activity, under GDL-RRM-001 v1.5 and CDD Guidelines v1.8.",
+        "Corporate documents listed are verified, but UBO/ownership structure and identity verification are not evidenced.",
+        "Sanctions, PEP, and adverse media results are clear with no required screening action."
+      ],
+      "conditions": [
+        "Provide UBO register/ownership structure and verify identity documents for all beneficial owners/controlling persons.",
+        "Provide source-of-wealth declaration and supporting evidence.",
+        "Confirm rationale for expected increase in account activity and continue transaction monitoring against the stated business profile."
+      ],
+      "reviewed_at": "2026-11-29T10:47:52.217456+00:00"
+    },
+    {
+      "case_id": "KYC-2024-007",
+      "decision": "escalate",
+      "risk_rating": "medium",
+      "risk_score": 10,
+      "due_diligence_level": "standard",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 2.1yr relationship, last KYC=approved",
+        "Corporate-level sanctions, PEP, and adverse-media screening are clear, subject to completing PEP checks on all directors and beneficial owners under KYC Policy v3.2 \u00a76.1.",
+        "Medium risk is driven mainly by trade finance exposure and cross-border activity, with clean screening and documented funds supporting standard CDD with enhanced monitoring under KYC Policy v3.2 and GDL-RRM-001 v1.5.",
+        "All listed corporate documents are verified, including incorporation, constitutional, board, financial, and licensing records.",
+        "Sanctions and adverse media screening are clear under KYC Policy v3.2 \u00a76.1 and Sanctions and Watchlist Screening Procedures v2.1 \u00a71."
+      ],
+      "conditions": [
+        "Provide identity documents and details for all directors and beneficial owners, including ownership percentages.",
+        "Complete individual PEP/sanctions screening for directors and beneficial owners under KYC Policy v3.2 \u00a76.1.",
+        "Confirm rationale or supporting contracts for expected monthly deposit growth relative to historical flows."
+      ],
+      "reviewed_at": "2026-11-29T10:54:09.684053+00:00"
+    }
+  ]
 }

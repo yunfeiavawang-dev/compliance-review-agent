@@ -4,43 +4,109 @@
   "relationship_tenure_years": 8.0,
   "customer_segment": "hnwi",
   "relationship_manager": "RM-PB-003",
-  "products_held": ["private_banking", "savings", "fx_trading", "trust_services", "credit_card"],
-
+  "products_held": [
+    "private_banking",
+    "savings",
+    "fx_trading",
+    "trust_services",
+    "credit_card"
+  ],
   "transaction_summary": {
     "avg_monthly_inflow": 150000,
     "avg_monthly_outflow": 95000,
     "max_single_transaction": 500000,
-    "cross_border_tx_pct": 0.40,
-    "primary_counterparty_countries": ["Malaysia", "Singapore", "Indonesia"],
+    "cross_border_tx_pct": 0.4,
+    "primary_counterparty_countries": [
+      "Malaysia",
+      "Singapore",
+      "Indonesia"
+    ],
     "cash_deposit_frequency": "rare",
     "unusual_pattern_flags": 0
   },
-
   "risk_events": [],
-
   "compliance_history": {
     "previous_kyc_reviews": 3,
     "last_kyc_date": "2023-01-15",
     "last_kyc_outcome": "approved_with_conditions",
     "last_risk_rating": "high",
-    "risk_rating_trajectory": ["high", "high", "high"],
+    "risk_rating_trajectory": [
+      "high",
+      "high",
+      "high"
+    ],
     "sar_filed": false,
     "regulatory_inquiries": 0
   },
-
   "service_summary": {
     "total_interactions": 45,
     "complaints": 0,
     "account_freezes": 0,
     "login_anomalies": 0
   },
-
   "external_data": {
     "credit_score": 750,
     "other_bank_loans": 0,
     "bankruptcy_records": false,
     "litigation_records": 0
   },
-
-  "internal_tags": ["pep_related", "high_value_client", "long_term_relationship"]
+  "internal_tags": [
+    "pep_related",
+    "high_value_client",
+    "long_term_relationship"
+  ],
+  "review_history": [
+    {
+      "case_id": "KYC-2024-005",
+      "decision": "approve_with_conditions",
+      "risk_rating": "high",
+      "risk_score": 11,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 8.0yr relationship, last KYC=approved_with_conditions",
+        "Sanctions and adverse media are clear, but the confirmed retired domestic PEP status requires enhanced compliance review despite the elapsed cooling-off period.",
+        "The matrix score is medium at 11, but the confirmed PEP status requires a high-risk rating and EDD under KYC Policy v3.2, CDD Guidelines v1.8 \u00a76.2, and Matrix Guide v1.5.",
+        "Automatic override to HIGH: screening red flag (sanctions=clear, pep=confirmed_match)"
+      ],
+      "conditions": [],
+      "reviewed_at": "2026-11-29T10:44:28.639649+00:00"
+    },
+    {
+      "case_id": "KYC-2024-005",
+      "decision": "approve_with_conditions",
+      "risk_rating": "high",
+      "risk_score": 11,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 8.0yr relationship, last KYC=approved_with_conditions",
+        "Sanctions and adverse media are clear, but the confirmed retired domestic PEP match requires enhanced review and appropriate senior compliance approval despite the post-retirement period.",
+        "The matrix score is medium at 11, but the confirmed PEP match overrides the rating to high and requires EDD and enhanced ongoing monitoring.",
+        "Automatic override to HIGH: screening red flag (sanctions=clear, pep=confirmed_match)",
+        "Confirmed retired domestic PEP with cooling-off period exceeding 3 years."
+      ],
+      "conditions": [
+        "Apply enhanced transaction monitoring, annual PEP/EDD review, quarterly screening refresh, and alerts for cash deposits, transactions outside Malaysia, Singapore, or Indonesia, payments to politically exposed persons or unregistered entities, and single transactions above $500,000",
+        "Require senior compliance approval for limit increases or new products until ownership and initial-deposit evidence are fully verified."
+      ],
+      "reviewed_at": "2026-11-29T10:50:27.800031+00:00"
+    },
+    {
+      "case_id": "KYC-2024-005",
+      "decision": "approve_with_conditions",
+      "risk_rating": "high",
+      "risk_score": 11,
+      "due_diligence_level": "enhanced",
+      "key_findings": [
+        "All required documents present and verified. Customer profile loaded: 8.0yr relationship, last KYC=approved_with_conditions",
+        "Sanctions and adverse media are clear, but the confirmed PEP match requires enhanced compliance review despite the post-retirement cooling-off period having elapsed.",
+        "Although the matrix score is medium, the confirmed PEP status mandates high-risk EDD, with partial source-of-wealth verification requiring continued remediation.",
+        "Automatic override to HIGH: screening red flag (sanctions=clear, pep=confirmed_match)",
+        "Confirmed retired domestic PEP; no active sanctions or adverse-media matches."
+      ],
+      "conditions": [
+        "Approve with enhanced transaction monitoring for cross-border flows, annual PEP/EDD review, quarterly review of transactions against expected deposit and withdrawal profiles, senior management annual relationship approval, and immediate review of any transfer above MYR 500,000 or activity inconsistent with dividends, director fees, or rental income."
+      ],
+      "reviewed_at": "2026-11-29T10:56:29.257687+00:00"
+    }
+  ]
 }

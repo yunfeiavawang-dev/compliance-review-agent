@@ -36,28 +36,13 @@ When resolving a potential match, compare these secondary identifiers:
 6. **Address history** — has the customer ever resided at addresses associated with the listed person?
 7. **Occupation/employer** — consistency with the listed person's known activities
 
-## Case Examples
+## Case Records
 
-### Example 1: Common Name — Different Person
-**Scenario**: Customer "Ahmed Ali Hassan" (Egyptian, DOB 1990-03-15) triggers a 76% match against "Ahmed Hassan Ali" (Sudanese, DOB 1975-08-22) on the UN sanctions list.
-
-**Resolution**: FALSE POSITIVE. Different name ordering, different nationality, different DOB (15-year gap), different country of birth. Document: "Match dismissed — different individual. Name ordering reversed, nationality differs (Egyptian vs. Sudanese), DOB differs by 15 years. No overlapping secondary identifiers."
-
-**Approver**: Analyst (partial match, clear differentiation).
-
-### Example 2: Same Name and Nationality — Different DOB
-**Scenario**: Customer "Mikhail Petrov" (Russian, DOB 1972-07-14) triggers an 82% match against "Mikhail Vladimirovich Petrov" (Russian, DOB 1972-03-22) on the EU sanctions list.
-
-**Resolution**: CANNOT DISMISS as false positive. Same nationality, same birth year, patronymic not provided by customer. Must escalate — per PRO-SAN-001 §5.1, when the match cannot be dismissed within 48 hours using available secondary identifiers, treat as a potential true match and escalate to Compliance Committee. Request additional information from customer: patronymic, place of birth, passport number for comparison.
-
-**Key principle**: A common name in the same nationality with a close DOB is NOT sufficient to dismiss. The burden of proof is on the bank to demonstrate it is a different person.
-
-### Example 3: PEP Match — Former Official, Confirmed Different Person
-**Scenario**: Customer "Park Min-jun" (South Korean, businessman) triggers a PEP match against "Park Min-jun" (South Korean, former Vice Minister of Finance, 2008-2014).
-
-**Resolution**: Customer provides passport number, place of birth (Busan), and company registration documents. PEP database entry shows the former Vice Minister was born in Seoul and holds a different passport number. FALSE POSITIVE for the PEP match. Document the resolution with specific identifier comparisons.
-
-**Note**: Even after dismissing the PEP match, the customer's overall risk profile must still be assessed normally. A dismissed PEP match does not automatically mean low risk.
+| Case | ID | Summary |
+|------|----|---------|
+| [Example 1: Common Name — Different Person](case_FALSEPOS-001.md) | CASE-FALSEPOS-001 | Customer "Ahmed Ali Hassan" (Egyptian, DOB 1990-03-15) triggers a 76% match against "Ahmed Hassan Ali" (Sudanese, DOB 1975-08-22) on the UN sanctions list. — FALSE POSITIVE. Different name ordering, different nationality, different DOB (15-year gap), different country of birth. Document: "Match dismissed — different individual. Name ordering reversed, nationality differs (Egyptian vs. Sudanese), DOB differs by 15 years. No overlapping secondary identifiers." |
+| [Example 2: Same Name and Nationality — Different DOB](case_FALSEPOS-002.md) | CASE-FALSEPOS-002 | Customer "Mikhail Petrov" (Russian, DOB 1972-07-14) triggers an 82% match against "Mikhail Vladimirovich Petrov" (Russian, DOB 1972-03-22) on the EU sanctions list. — CANNOT DISMISS as false positive. Same nationality, same birth year, patronymic not provided by customer. Must escalate — per PRO-SAN-001 §5.1, when the match cannot be dismissed within 48 hours using available secondary identifiers, treat as a potential true match and escalate to Compliance Committee. Request additional information from customer: patronymic, place of birth, passport number for comparison. |
+| [Example 3: PEP Match — Former Official, Confirmed Different Person](case_FALSEPOS-003.md) | CASE-FALSEPOS-003 | Customer "Park Min-jun" (South Korean, businessman) triggers a PEP match against "Park Min-jun" (South Korean, former Vice Minister of Finance, 2008-2014). — Customer provides passport number, place of birth (Busan), and company registration documents. PEP database entry shows the former Vice Minister was born in Seoul and holds a different passport number. FALSE POSITIVE for the PEP match. Document the resolution with specific identifier comparisons. |
 
 ## Common Pitfalls
 
