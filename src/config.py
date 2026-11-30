@@ -7,6 +7,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _get_secret(key: str, default: str = "") -> str:
+    """Read from env vars first, then Streamlit secrets as fallback."""
+    val = os.getenv(key)
+    if val:
+        return val
+    try:
+        import streamlit as st
+        return st.secrets.get(key, default)
+    except Exception:
+        return default
+
+
 @dataclass
 class LLMConfig:
     provider: str = "ark"
@@ -46,33 +58,33 @@ class AppConfig:
 
 
 def load_config() -> AppConfig:
-    llm_provider = os.getenv("LLM_PROVIDER", "ark")
+    llm_provider = _get_secret("LLM_PROVIDER", "ark")
 
     if llm_provider == "ark":
         llm = LLMConfig(
             provider="ark",
-            model=os.getenv("ARK_MODEL", "doubao-seed-evolving"),
-            base_url=os.getenv("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3"),
-            api_key=os.getenv("ARK_API_KEY", ""),
+            model=_get_secret("ARK_MODEL", "doubao-seed-evolving"),
+            base_url=_get_secret("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3"),
+            api_key=_get_secret("ARK_API_KEY"),
             temperature=0.3,
         )
     else:
         llm = LLMConfig(
             provider="openai",
-            model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+            model=_get_secret("OPENAI_MODEL", "gpt-4o-mini"),
             base_url="https://api.openai.com/v1",
-            api_key=os.getenv("OPENAI_API_KEY", ""),
+            api_key=_get_secret("OPENAI_API_KEY"),
             temperature=0.3,
         )
 
-    embedding_provider = os.getenv("EMBEDDING_PROVIDER", "local")
+    embedding_provider = _get_secret("EMBEDDING_PROVIDER", "local")
     if embedding_provider == "ark":
         embedding = EmbeddingConfig(
             provider="ark",
-            model_name=os.getenv("ARK_EMBEDDING_ENDPOINT_ID", ""),
+            model_name=_get_secret("ARK_EMBEDDING_ENDPOINT_ID"),
             dimension=2560,
-            base_url=os.getenv("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3"),
-            api_key=os.getenv("ARK_API_KEY", ""),
+            base_url=_get_secret("ARK_BASE_URL", "https://ark.cn-beijing.volces.com/api/v3"),
+            api_key=_get_secret("ARK_API_KEY"),
         )
     elif embedding_provider == "local":
         embedding = EmbeddingConfig(
@@ -83,9 +95,9 @@ def load_config() -> AppConfig:
     else:
         embedding = EmbeddingConfig(
             provider="openai",
-            model_name=os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
+            model_name=_get_secret("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
             dimension=1536,
-            api_key=os.getenv("OPENAI_API_KEY", ""),
+            api_key=_get_secret("OPENAI_API_KEY"),
         )
 
     return AppConfig(llm=llm, embedding=embedding)
